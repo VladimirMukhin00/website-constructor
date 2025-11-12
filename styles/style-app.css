@@ -1,0 +1,18 @@
+body {
+  margin: 0;
+  height: 100vh;
+
+  --grid-size: 20px;
+  --grid-color: rgba(133, 129, 129, 0.105);
+
+  background-image:
+    linear-gradient(var(--grid-color) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid-color) 2px, transparent 2px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+h2 {
+    margin-left: 100px;
+    margin-top: 100px;
+    font-size: 30px;
+}
