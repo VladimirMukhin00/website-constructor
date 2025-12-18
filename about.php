@@ -1,6 +1,8 @@
-<!DOCTYPE html>
-<html lang="ru">
+<?php
+include("path.php");
+?>
 
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,17 +19,17 @@
         <header>
             <div class="container">
                 <div class="header">
-                    <a href="index.html" class="header__logo">
+                    <a href="<?php echo BASE_URL ?>" class="header__logo">
                         <img src="images/logo.svg" alt="Логотип" width="180" height="51">
                     </a>
                     <div class="header__nav">
                         <nav class="nav">
-                            <a href="user-manual.html" class="nav__link">Инструкция пользователя</a>
-                            <a href="layouts.html" class="nav__link">Макеты</a>
-                            <a href="templates.html" class="nav__link">Шаблоны</a>
-                            <a href="about.html" class="nav__link">О сайте</a>
-                            <a href="sign-in.html" class="btn btn-white _ml">Вход</a>
-                            <a href="sign-up.html" class="btn btn-blow _icon">Зарегистрироваться</a>
+                            <a href="<?php echo BASE_URL . 'user-manual.php'?>" class="nav__link">Инструкция пользователя</a>
+                            <a href="<?php echo BASE_URL . 'layouts.php'?>" class="nav__link">Макеты</a>
+                            <a href="<?php echo BASE_URL . 'templates.php'?>" class="nav__link">Шаблоны</a>
+                            <a href="<?php echo BASE_URL . 'about.php'?>" class="nav__link">О сайте</a>
+                            <a href="<?php echo BASE_URL . 'sign-in.php'?>" class="btn btn-white _ml">Вход</a>
+                            <a href="<?php echo BASE_URL . 'sign-up.php'?>" class="btn btn-blow _icon">Зарегистрироваться</a>
                         </nav>
                     </div>
                 </div>

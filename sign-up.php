@@ -1,4 +1,10 @@
-<!DOCTYPE html>
+<?php
+
+  include "path.php";
+  include "app/controllers/users.php";
+
+?>
+
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -10,23 +16,28 @@
   <body>
     <div class="container">
       <section class="form">
-        <a href="index.html" class="form__logo logo"><img class="logo" src="images/logo.svg" alt="Логотип" width="180" height="51"></a>
+        <a href="<?php echo BASE_URL ?>" class="form__logo logo"><img class="logo" src="images/logo.svg" alt="Логотип" width="180" height="51"></a>
         <div class="form__content">
           <h1 class="form__title">Зарегистрироваться</h1>
+          <div class="error">
+            <p><?=$errMsg?></p>
+          </div>
           <p class="form__subtitle">Если вы уже зарегистрированы</p>
           <p class="form__subtitle">
             Вы можете
-            <a href="sign-in.html" class="form__link"> Войти здесь!</a>
+            <a href="<?php echo BASE_URL . 'sign-in.php'?>" class="form__link"> Войти здесь!</a>
           </p>
-          <form action="#" class="form__form-box form-box">
+
+          <p><?=$errMsg?></p>
+          <form action="sign-up.php" class="form__form-box form-box" method="post">
             <div class="form-box__input-box input-box">
               <label class="input-box__info" for="email">Email</label>
               <label class="input-box__icon" for="email"
                 ><img src="images/svg/email.svg" alt="email"
               /></label>
-              <input
+              <input required
                 type="email"
-                name="email"
+                name="mail"
                 id="email"
                 placeholder="Введите свой email"
               />
@@ -36,10 +47,10 @@
               <label class="input-box__icon" for="user"
                 ><img src="images/svg/user.svg" alt="User name"
               /></label>
-              <input
+              <input required
                 type="text"
-                name="user"
-                id="user"
+                name="login"
+                id="username"
                 placeholder="Придумайте имя пользователя"
               />
             </div>
@@ -48,9 +59,9 @@
               <label class="input-box__icon" for="password"
                 ><img src="images/svg/password.svg" alt="password"
               /></label>
-              <input
+              <input required
                 type="password"
-                name="password"
+                name="pass-first"
                 id="password"
                 placeholder="Введите пароль"
               />
@@ -62,17 +73,18 @@
               <label class="input-box__icon" for="confrim-password"
                 ><img src="images/svg/password.svg" alt="confrim password"
               /></label>
-              <input
+              <input required
                 type="password"
-                name="confrim-password"
+                name="pass-second"
                 id="confrim-password"
                 placeholder="Повторите пароль"
               />
             </div>
             <div class="form-box__btn-box btn-box">
-              <button type="submit">Зарегаться</button>
+              <button type="submit" name="button-reg">Зарегаться</button>
             </div>
           </form>
+
         </div>
       </section>
       <section class="promo">

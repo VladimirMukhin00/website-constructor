@@ -1,6 +1,8 @@
-<!DOCTYPE html>
-<html lang="ru">
+<?php
+include("path.php");
+?>
 
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,17 +19,17 @@
         <header>
             <div class="container">
                 <div class="header">
-                    <a href="index.html" class="header__logo">
+                    <a href="<?php echo BASE_URL ?>" class="header__logo">
                         <img src="images/logo.svg" alt="Логотип" width="180" height="51">
                     </a>
                     <div class="header__nav">
                         <nav class="nav">
-                            <a href="user-manual.html" class="nav__link">Инструкция пользователя</a>
-                            <a href="layouts.html" class="nav__link">Макеты</a>
-                            <a href="templates.html" class="nav__link">Шаблоны</a>
-                            <a href="about.html" class="nav__link">О сайте</a>
-                            <a href="sign-in.html" class="btn btn-white _ml">Вход</a>
-                            <a href="sign-up.html" class="btn btn-blow _icon">Зарегистрироваться</a>
+                            <a href="<?php echo BASE_URL . 'user-manual.php'?>" class="nav__link">Инструкция пользователя</a>
+                            <a href="<?php echo BASE_URL . 'layouts.php'?>" class="nav__link">Макеты</a>
+                            <a href="<?php echo BASE_URL . 'templates.php'?>" class="nav__link">Шаблоны</a>
+                            <a href="<?php echo BASE_URL . 'about.php'?>" class="nav__link">О сайте</a>
+                            <a href="<?php echo BASE_URL . 'sign-in.php'?>" class="btn btn-white _ml">Вход</a>
+                            <a href="<?php echo BASE_URL . 'sign-up.php'?>" class="btn btn-blow _icon">Зарегистрироваться</a>
                         </nav>
                     </div>
                 </div>
@@ -35,25 +37,30 @@
         </header>
     </div>
 
+    <?php
+    // $posts = selectAll('posts', ['status' => 1]);  // берем статьи с БД со статусом 1 - опубликованы
+    $posts = selectAllFromWorkpiecesWithUsersOnIndex('blocks', 'users');
+    ?>
+
     <div class="container layouts">
 
-        <h2>Многофункциональные сайты</h2>
+        <h2>Лендинги</h2>
 
         <div class="layoutss">
 
             <div class="layout">
-                <div class="image temp">
-                    <img class="lol" src="images/templates/template1.png">
+                <div class="image">
+                    <img class="lol" src="images/layouts/layouts1.png">
                 </div>
-                <h3>Ynex (CRM)</h3>
+                <h3>Business</h3>
                 <a href="#" class="btn btn-blow _icon lol">Открыть</a>
             </div>
 
             <div class="layout">
-                <div class="image temp">
-                    <img class="lol" src="images/templates/template2.png">
+                <div class="image">
+                    <img class="lol" src="images/layouts/layouts2.png">
                 </div>
-                <h3>Gameforest</h3>
+                <h3>Flowers</h3>
                 <a href="#" class="btn btn-blow _icon lol">Открыть</a>
             </div>
 

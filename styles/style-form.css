@@ -364,3 +364,12 @@ textarea {
   width: 100%;
   border: 2px solid rgba(0, 0, 0, 0.386);
 }
+
+.error {
+  margin: 5px;
+}
+
+.error p{
+    color: #c1172c;
+    font-size: 18px;
+}

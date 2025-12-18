@@ -1,4 +1,8 @@
-<!DOCTYPE html>
+<?php
+include("path.php");
+?>
+
+
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -10,7 +14,7 @@
   <body>
     <div class="container">
       <section class="form">
-        <a href="index.html" class="form__logo logo"><img class="logo" src="images/logo.svg" alt="Логотип" width="180" height="51"></a>
+        <a href="<?php echo BASE_URL ?>" class="form__logo logo"><img class="logo" src="images/logo.svg" alt="Логотип" width="180" height="51"></a>
         <div class="form__content">
           <h1 class="form__title">Спросить или предложить</h1>
           <form action="#" class="form__form-box form-box">

@@ -1,4 +1,8 @@
-<!DOCTYPE html>
+<?php
+include("path.php");
+include "app/controllers/users.php";
+?>
+
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -10,15 +14,19 @@
   <body>
     <div class="container">
       <section class="form">
-        <a href="index.html" class="form__logo logo"><img class="logo" src="images/logo.svg" alt="Логотип" width="180" height="51"></a>
+        <a href="<?php echo BASE_URL ?>" class="form__logo logo"><img class="logo" src="images/logo.svg" alt="Логотип" width="180" height="51"></a>
         <div class="form__content">
           <h1 class="form__title">Войти</h1>
+          <div class="error">
+            <p><?=$errMsg?></p>
+          </div>
           <p class="form__subtitle">Если у вас нет учетной записи, зарегистрируйтесь.</p>
           <p class="form__subtitle">
             Вы можете
-            <a href="sign-up.html" class="form__link"> Зарегистрироваться здесь !</a>
+            <a href="<?php echo BASE_URL . 'sign-in.php'?>" class="form__link"> Зарегистрироваться здесь !</a>
           </p>
-          <form action="#" class="form__form-box form-box">
+
+          <form action="sign-in.php" class="form__form-box form-box" method="post">
             <div class="form-box__input-box input-box">
               <label class="input-box__info" for="email">Email</label>
               <label class="input-box__icon" for="email"
@@ -26,7 +34,7 @@
               /></label>
               <input
                 type="email"
-                name="email"
+                name="mail"
                 id="email"
                 placeholder="Введите свою почту"
               />
@@ -44,7 +52,7 @@
               />
             </div>
             <div class="form-box__btn-box btn-box">
-              <button type="submit">Войти</button>
+              <button type="submit" name="button-log">Войти</button>
             </div>
             <!-- <div class="form-box__social">
               <span class="form-box__social-info">or continue with</span>
